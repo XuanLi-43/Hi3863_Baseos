@@ -20,7 +20,7 @@ typedef struct drv_led_cfg
  * @param [in] led_cfg led 配置结构体指针，不允许为 NULL
  * @return ERRCODE_SUCC 成功，ERRCODE_INVALID_PARAM 参数为空，ERRCODE_FAIL 失败
  */
-errcode_t drv_led_init(drv_led_cfg_t *led_cfg);
+errcode_t drv_led_init(const drv_led_cfg_t *led_cfg);
 
 /**
  * @brief 点亮 led
@@ -30,7 +30,7 @@ errcode_t drv_led_init(drv_led_cfg_t *led_cfg);
  * @param [in] led_cfg led 配置结构体指针，不允许为 NULL
  * @return ERRCODE_SUCC 成功，ERRCODE_INVALID_PARAM 参数为空，ERRCODE_FAIL 失败
  */
-errcode_t drv_led_set_on(drv_led_cfg_t *led_cfg);
+errcode_t drv_led_set_on(const drv_led_cfg_t *led_cfg);
 
 /**
  * @brief 熄灭 led
@@ -40,7 +40,7 @@ errcode_t drv_led_set_on(drv_led_cfg_t *led_cfg);
  * @param [in] led_cfg led 配置结构体指针，不允许为 NULL
  * @return ERRCODE_SUCC 成功，ERRCODE_INVALID_PARAM 参数为空，ERRCODE_FAIL 失败
  */
-errcode_t drv_led_set_off(drv_led_cfg_t *led_cfg);
+errcode_t drv_led_set_off(const drv_led_cfg_t *led_cfg);
 
 /**
  * @brief 翻转 led输出电平
@@ -50,7 +50,7 @@ errcode_t drv_led_set_off(drv_led_cfg_t *led_cfg);
  * @param [in] led_cfg led 配置结构体指针，不允许为 NULL
  * @return ERRCODE_SUCC 成功，ERRCODE_INVALID_PARAM 参数为空，ERRCODE_FAIL 失败
  */
-errcode_t drv_led_set_toggle(drv_led_cfg_t *led_cfg);
+errcode_t drv_led_set_toggle(const drv_led_cfg_t *led_cfg);
 
 #endif /* __DRV_LED_H__ */
 

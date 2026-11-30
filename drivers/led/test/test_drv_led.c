@@ -1,6 +1,9 @@
+/* 日志模块前缀，必须定义在包含 common_utils.h 之前，且只在本源文件中定义 */
+#define log_fmt(fmt)                "[test_drv_led] " fmt
+
 #include "test_drv_led.h"
 #include "drv_led.h"
-#include "soc_osal.h"
+#include "common_utils.h"
 
 /* 测试使用的 LED 引脚，按开发板实际接线修改 */
 #ifndef TEST_DRV_LED_PIN
@@ -19,9 +22,9 @@
 #define TEST_DRV_LED_CHECK(cond, desc)                                  \
     do {                                                                \
         if(cond) {                                                      \
-            osal_printk("[drv_led] PASS: %s\r\n", (desc));              \
+            log_info("PASS: %s\r\n", (desc));                           \
         } else {                                                        \
-            osal_printk("[drv_led] FAIL: %s\r\n", (desc));              \
+            log_err("FAIL: %s\r\n", (desc));                            \
         }                                                               \
     } while(0)
 
@@ -78,10 +81,10 @@ void test_drv_led(void)
         .active_level = TEST_DRV_LED_ACTIVE_LEVEL,
     };
 
-    osal_printk("[drv_led] test start\r\n");
+    log_info("test start\r\n");
 
     test_drv_led_check_param();
     test_drv_led_blink(&led_cfg);
 
-    osal_printk("[drv_led] test done\r\n");
+    log_info("test done\r\n");
 }

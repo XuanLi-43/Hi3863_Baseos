@@ -9,7 +9,7 @@
  * @param [in] led_cfg led 配置结构体指针
  * @return ERRCODE_SUCC 成功，ERRCODE_INVALID_PARAM 参数为空，ERRCODE_FAIL 失败
  */
-errcode_t drv_led_init(drv_led_cfg_t *led_cfg)
+errcode_t drv_led_init(const drv_led_cfg_t *led_cfg)
 {
     errcode_t ret;
 
@@ -45,7 +45,7 @@ errcode_t drv_led_init(drv_led_cfg_t *led_cfg)
  * @param [in] level   目标电平（GPIO_LEVEL_LOW/GPIO_LEVEL_HIGH）
  * @return ERRCODE_SUCC 成功，ERRCODE_INVALID_PARAM 参数为空，ERRCODE_FAIL 失败
  */
-static errcode_t drv_led_set_level(drv_led_cfg_t *led_cfg, gpio_level_t level)
+static errcode_t drv_led_set_level(const drv_led_cfg_t *led_cfg, gpio_level_t level)
 {
     errcode_t ret;
 
@@ -73,7 +73,7 @@ static errcode_t drv_led_set_level(drv_led_cfg_t *led_cfg, gpio_level_t level)
  * @param [in] led_cfg led 配置结构体指针
  * @return ERRCODE_SUCC 成功，ERRCODE_INVALID_PARAM 参数为空，ERRCODE_FAIL 失败
  */
-errcode_t drv_led_set_on(drv_led_cfg_t *led_cfg)
+errcode_t drv_led_set_on(const drv_led_cfg_t *led_cfg)
 {
     /* 参数合法性检查 */
     if(led_cfg == NULL)
@@ -93,7 +93,7 @@ errcode_t drv_led_set_on(drv_led_cfg_t *led_cfg)
  * @param [in] led_cfg led 配置结构体指针
  * @return ERRCODE_SUCC 成功，ERRCODE_INVALID_PARAM 参数为空，ERRCODE_FAIL 失败
  */
-errcode_t drv_led_set_off(drv_led_cfg_t *led_cfg)
+errcode_t drv_led_set_off(const drv_led_cfg_t *led_cfg)
 {
     gpio_level_t off_level;
 
@@ -118,7 +118,7 @@ errcode_t drv_led_set_off(drv_led_cfg_t *led_cfg)
  * @param [in] led_cfg led 配置结构体指针
  * @return ERRCODE_SUCC 成功，ERRCODE_INVALID_PARAM 参数为空，ERRCODE_FAIL 失败
  */
-errcode_t drv_led_set_toggle(drv_led_cfg_t *led_cfg)
+errcode_t drv_led_set_toggle(const drv_led_cfg_t *led_cfg)
 {
     errcode_t ret;
 
