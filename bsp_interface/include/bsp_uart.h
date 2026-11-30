@@ -79,10 +79,30 @@ errcode_t bsp_uart_init(const bsp_uart_cfg_t *uart_cfg);
  */
 errcode_t bsp_uart_deinit(const bsp_uart_cfg_t *uart_cfg);
 
+/**
+ * @brief 查询 UART 是否有待发送的数据
+ *
+ * 可用于判断发送缓冲区中的数据是否已全部发出。
+ *
+ * @param [in] uart_cfg UART 配置结构体指针（使用其中的总线号）
+ * @return true 仍有待发送数据，false 发送完成
+ */
 bool bsp_uart_has_pending_transmissions(const bsp_uart_cfg_t *uart_cfg);
 
+/**
+ * @brief 查询 UART 接收 FIFO 是否为空
+ *
+ * @param [in] uart_cfg UART 配置结构体指针（使用其中的总线号）
+ * @return true 接收 FIFO 为空，false 有数据待读取
+ */
 bool bsp_uart_rx_fifo_is_empty(const bsp_uart_cfg_t *uart_cfg);
 
+/**
+ * @brief 查询 UART 发送 FIFO 是否为空
+ *
+ * @param [in] uart_cfg UART 配置结构体指针（使用其中的总线号）
+ * @return true 发送 FIFO 为空，false 仍有数据待发送
+ */
 bool bsp_uart_tx_fifo_is_empty(const bsp_uart_cfg_t *uart_cfg);
 
 #endif /* __BSP_UART_H__ */
