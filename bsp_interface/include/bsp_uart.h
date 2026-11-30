@@ -1,6 +1,7 @@
 #ifndef __BSP_UART_H__
 #define __BSP_UART_H__
 
+#include "bsp_config_defaults.h"
 #include "pinctrl.h"
 #include "uart.h"
 
@@ -78,5 +79,10 @@ errcode_t bsp_uart_init(const bsp_uart_cfg_t *uart_cfg);
  */
 errcode_t bsp_uart_deinit(const bsp_uart_cfg_t *uart_cfg);
 
+bool bsp_uart_has_pending_transmissions(const bsp_uart_cfg_t *uart_cfg);
+
+bool bsp_uart_rx_fifo_is_empty(const bsp_uart_cfg_t *uart_cfg);
+
+bool bsp_uart_tx_fifo_is_empty(const bsp_uart_cfg_t *uart_cfg);
 
 #endif /* __BSP_UART_H__ */

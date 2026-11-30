@@ -112,3 +112,4 @@ errcode_t bsp_uart_deinit(const bsp_uart_cfg_t *uart_cfg)
 
     return ERRCODE_SUCC;
 }
+
