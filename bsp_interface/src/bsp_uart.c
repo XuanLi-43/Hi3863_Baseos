@@ -115,17 +115,17 @@ errcode_t bsp_uart_deinit(const bsp_uart_cfg_t *uart_cfg)
 
 bool bsp_uart_has_pending_transmissions(const bsp_uart_cfg_t *uart_cfg)
 {
-    uapi_uart_has_pending_transmissions(uart_cfg->bus);
+    return uapi_uart_has_pending_transmissions(uart_cfg->bus);
 }
 
 bool bsp_uart_rx_fifo_is_empty(const bsp_uart_cfg_t *uart_cfg)
 {
-    uapi_uart_rx_fifo_is_empty(uart_cfg->bus);
+    return uapi_uart_rx_fifo_is_empty(uart_cfg->bus);
 }
 
 bool bsp_uart_tx_fifo_is_empty(const bsp_uart_cfg_t *uart_cfg)
 {
-    uapi_uart_tx_fifo_is_empty(uart_cfg->bus);
+    return uapi_uart_tx_fifo_is_empty(uart_cfg->bus);
 }
 
 
