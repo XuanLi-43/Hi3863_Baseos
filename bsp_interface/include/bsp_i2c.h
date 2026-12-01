@@ -16,7 +16,7 @@ typedef struct bsp_i2c_cfg                               /* I2C 基础配置 */
 
     pin_t                sda_pin;                        /* 选择 SDA 引脚编号 */
 
-    pin_mode_t           pin_mode;                       /* 设置 SCL/SDA 引脚复用模式，为 PIN_MODE_0 时使用默认值 PIN_MODE_2 */
+    pin_mode_t           pin_mode;                       /* 设置 SCL/SDA 引脚复用模式 */
 
 } bsp_i2c_cfg_t;
 
@@ -49,24 +49,10 @@ errcode_t bsp_i2c_init(const bsp_i2c_cfg_t *i2c_cfg);
 /**
  * @brief 去初始化 I2C 主机
  *
- * @param [in] bus I2C 总线号
- * @return ERRCODE_SUCC 成功，ERRCODE_INVALID_PARAM 总线号非法，ERRCODE_FAIL 失败
+ * @param [in] i2c_cfg I2C 配置结构体指针
+ * @return ERRCODE_SUCC 成功，ERRCODE_INVALID_PARAM 参数为空或总线号非法，ERRCODE_FAIL 失败
  */
-errcode_t bsp_i2c_deinit(i2c_bus_t bus);
-
-/**
- * @brief 构建 I2C 收发数据结构体
- *
- * 底层辅助接口，只需发送时 receive_buf 传 NULL、receive_len 传 0；
- * 只需接收时 send_buf 传 NULL、send_len 传 0。一般无需直接调用，优先使用下面的封装接口。
- *
- * @param [in] send_buf    发送缓冲区指针
- * @param [in] send_len    发送数据长度
- * @param [in] receive_buf 接收缓冲区指针
- * @param [in] receive_len 接收数据长度
- * @return 构造好的 i2c_data_t
- */
-i2c_data_t bsp_i2c_set_data(uint8_t *send_buf, uint32_t send_len, uint8_t *receive_buf, uint32_t receive_len);
+errcode_t bsp_i2c_deinit(const bsp_i2c_cfg_t *i2c_cfg);
 
 /**
  * @brief I2C 主机只发送数据
@@ -109,16 +95,19 @@ errcode_t bsp_i2c_write_read(i2c_bus_t bus, uint16_t dev_addr, const uint8_t *se
 /**
  * @brief 写从机寄存器
  *
- * 将寄存器地址和数据拼成一次发送，数据长度不能超过 BSP_I2C_REG_BUF_SIZE - 1，超出请自行拼接后调用 bsp_i2c_write。
+ * 将寄存器地址和数据拼成一次发送，拼接缓冲区由调用方提供。
  *
- * @param [in] bus      I2C 总线号
- * @param [in] dev_addr 从机地址（7 位）
- * @param [in] reg_addr 寄存器地址
- * @param [in] data     待写入数据指针
- * @param [in] data_len 待写入数据长度
- * @return ERRCODE_SUCC 成功，ERRCODE_INVALID_PARAM 参数非法或数据过长，ERRCODE_FAIL 失败
+ * @param [in] bus          I2C 总线号
+ * @param [in] dev_addr     从机地址（7 位）
+ * @param [in] reg_addr     寄存器地址
+ * @param [in] data         待写入数据指针
+ * @param [in] data_len     待写入数据长度
+ * @param [in] buf          拼接缓冲区，长度不能小于 data_len + 1
+ * @param [in] buf_size     拼接缓冲区长度
+ * @return ERRCODE_SUCC 成功，ERRCODE_INVALID_PARAM 参数非法或缓冲区过小，ERRCODE_FAIL 失败
  */
-errcode_t bsp_i2c_write_reg(i2c_bus_t bus, uint16_t dev_addr, uint8_t reg_addr, const uint8_t *data, uint32_t data_len);
+errcode_t bsp_i2c_write_reg(i2c_bus_t bus, uint16_t dev_addr, uint8_t reg_addr, const uint8_t *data, uint32_t data_len,
+                            uint8_t *buf, uint32_t buf_size);
 
 /**
  * @brief 读从机寄存器
