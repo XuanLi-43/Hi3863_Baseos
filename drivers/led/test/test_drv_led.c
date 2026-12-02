@@ -1,9 +1,11 @@
-/* 日志模块前缀，必须定义在包含 common_utils.h 之前，且只在本源文件中定义 */
+/* 日志模块前缀，必须定义在包含 common_log.h 之前，且只在本源文件中定义 */
 #define log_fmt(fmt)                "[test_drv_led] " fmt
 
+#include <stddef.h>
 #include "test_drv_led.h"
 #include "drv_led.h"
-#include "common_utils.h"
+#include "common_log.h"
+#include "schedule/osal_task.h"
 
 /* 测试使用的 LED 引脚，按开发板实际接线修改 */
 #ifndef TEST_DRV_LED_PIN

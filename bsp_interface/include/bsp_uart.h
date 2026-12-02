@@ -1,7 +1,7 @@
 #ifndef __BSP_UART_H__
 #define __BSP_UART_H__
 
-#include "bsp_config_defaults.h"
+#include "bsp_config.h"
 #include "pinctrl.h"
 #include "uart.h"
 

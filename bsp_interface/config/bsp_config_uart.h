@@ -1,7 +1,5 @@
-#ifndef __BSP_CONFIG_DEFAULTS_H__
-#define __BSP_CONFIG_DEFAULTS_H__
-
-#include "bsp_config.h"
+#ifndef __BSP_CONFIG_UART_H__
+#define __BSP_CONFIG_UART_H__
 
 /*
  * 配置默认值推导
@@ -56,4 +54,4 @@
 
 #endif /* BSP_USE_UART */
 
-#endif /* __BSP_CONFIG_DEFAULTS_H__ */
+#endif /* __BSP_CONFIG_UART_H__ */
